@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar System Art · B/W</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="panel">
+    <div class="panel-head">
+      <h1>SOLAR&nbsp;SYSTEM&nbsp;·&nbsp;B/W</h1>
+      <button id="panelClose" title="Hide panel (F10)" aria-label="Hide panel">✕</button>
+    </div>
+
+    <div class="grp-head">Scene</div>
+
+    <details class="grp" data-key="camera" open>
+      <summary>Camera</summary>
+      <div class="grp-body" id="cameraCtl"></div>
+    </details>
+
+    <details class="grp" data-key="anim">
+      <summary>Camera motion</summary>
+      <div class="grp-body" id="animCtl"></div>
+    </details>
+
+    <details class="grp" data-key="sun">
+      <summary>Sun</summary>
+      <div class="grp-body" id="sunCtl"></div>
+    </details>
+
+    <details class="grp" data-key="time">
+      <summary>Time</summary>
+      <div class="grp-body" id="timeCtl"></div>
+    </details>
+
+    <div class="grp-head">Look</div>
+
+    <details class="grp" data-key="style" open>
+      <summary>Render style</summary>
+      <div class="grp-body" id="styleCtl"></div>
+    </details>
+
+    <details class="grp" data-key="light">
+      <summary>Light & shadow</summary>
+      <div class="grp-body" id="lightCtl"></div>
+    </details>
+
+    <details class="grp" data-key="orbits">
+      <summary>Orbits</summary>
+      <div class="grp-body" id="orbitCtl"></div>
+    </details>
+
+    <details class="grp" data-key="stars">
+      <summary>Stars</summary>
+      <div class="grp-body" id="starCtl"></div>
+    </details>
+
+    <details class="grp" data-key="bg">
+      <summary>Background</summary>
+      <div class="grp-body" id="bgCtl"></div>
+    </details>
+
+    <details class="grp" data-key="edge">
+      <summary>Edge fade</summary>
+      <div class="grp-body" id="edgeCtl"></div>
+    </details>
+
+    <div class="grp-head">Objects</div>
+
+    <details class="grp" data-key="planets" open>
+      <summary>Planets</summary>
+      <div class="grp-body">
+        <div class="row">
+          <button id="addPlanet">+ planet</button>
+        </div>
+        <div id="planetList"></div>
+      </div>
+    </details>
+
+    <div class="grp-head">File</div>
+
+    <div class="grp grp-flat">
+      <div class="grp-body">
+        <div class="row">
+          <button id="saveFile" title="Save all settings to a .solarSystemArt file (Ctrl+S)">Save…</button>
+          <button id="openFile" title="Open a .solarSystemArt or .json file (Ctrl+O, or drop a file onto the window)">Open…</button>
+        </div>
+        <div class="row">
+          <button id="savePng">PNG</button>
+          <button id="resetAll">Reset</button>
+        </div>
+        <input type="file" id="importFile" accept=".solarSystemArt,.json,application/json" hidden>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div id="edgeSwipe" aria-hidden="true"></div>
+    <canvas id="view"></canvas>
+    <div id="hud"></div>
+    <div id="help">Drag — orbit camera · wheel — distance · click — select planet<br>Shift + drag — rotate selected orbit · Alt + drag — roll · Space — pause planets · C — camera motion · F10 — panel</div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
